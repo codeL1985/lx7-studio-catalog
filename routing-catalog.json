@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "revision": "2026-12-13.3",
+  "revision": "2026-12-13.4",
   "generatedBy": "deep-research-pass-1 (13 finder tracks + per-track adversarial verifier + completeness critic; run wf_b143dab6-475)",
   "reviewBy": "2026-11-01",
   "stalenessPolicy": { "maxRowAgeDays": 60, "note": "Model lineups churned ~monthly during research; every row carries asOf. Treat any row older than maxRowAgeDays as stale and re-verify before acting on it." },
@@ -17,10 +17,10 @@
     "crossCuttingFindings": ["CONFIRMED (0.70): one-shot UI generation rewards top effort — max/high/xhigh variants dominate the WebDev Arena top ranks on fresh Aug-30-2026 primary data.", "CONFIRMED-directional: effort should scale with task AMBIGUITY, not task category alone — known-root-cause debugging = medium; unclear root cause = high/maximum.", "Claude Opus 5 over-scopes at max effort (vendor-acknowledged): default it to high for architecture/scoped work, reserve max for one-shot UI/frontier problems.", "Anthropic ships no image/video generation model — encoded as absent, not unscored.", "Sora 2 API sunsets 2026-09-24; OpenAI has no video routing target after that date."],
     "mediaDatabase": { "source": "owner's Higgsfield model database (elite-visual-director references/model-picker.json)", "version": 1, "verifiedOn": "2026-08-20", "models": 97, "sources": 404, "rule": "The media database wins where it disagrees with this catalog (owner decision 2026-10-03). Its picks are rank 1 on every media row; the catalog's own research stays below them as evidence.", "confidenceMap": { "note": "Database words -> 0-1. rated = in its best-choices table; unranked = candidate only.", "rated:HIGH": 0.6, "rated:MEDIUM": 0.45, "rated:LOW": 0.3, "unranked:HIGH": 0.4, "unranked:MEDIUM": 0.35, "unranked:LOW": 0.2 } },
     "lastResearch": {
-      "day": "2026-12-06",
+      "day": "2026-12-13",
       "provider": "codex+claude",
-      "accepted": 4,
-      "skipped": [{ "taskType": "models", "model": "claude-mythos-5-2", "reason": "model is not in the installed CLI list" }, { "taskType": "models", "model": "claude-mythos-5-1", "reason": "model is not in the installed CLI list" }, { "taskType": "models", "model": "claude-mythos-5", "reason": "model is not in the installed CLI list" }, { "taskType": "message-triage", "model": "openai/gpt-6-luna", "reason": "0 independent source(s) resolve; 2 needed" }, { "taskType": "message-triage", "model": "anthropic/claude-haiku-5-5", "reason": "1 independent source(s) resolve; 2 needed" }, { "taskType": "bulk-mechanical", "model": "openai/gpt-6-luna", "reason": "confidence 0.5 is below 0.55" }, { "taskType": "bulk-mechanical", "model": "anthropic/claude-haiku-5-5", "reason": "1 independent source(s) resolve; 2 needed" }]
+      "accepted": 11,
+      "skipped": [{ "taskType": "models", "model": "claude-mythos-5-2", "reason": "model is not in the installed CLI list" }, { "taskType": "frontend-aesthetic", "model": "openai/gpt-6.3-astra", "reason": "confidence 0.5 is below 0.55" }, { "taskType": "bulk-mechanical", "model": "openai/gpt-6.2-sol", "reason": "confidence 0.52 is below 0.55" }, { "taskType": "conversation", "model": "anthropic/claude-fable-5-2", "reason": "confidence 0.5 is below 0.55" }, { "taskType": "conversation", "model": "anthropic/claude-opus-5-5", "reason": "confidence 0.5 is below 0.55" }]
     }
   },
   "agents": [
@@ -478,13 +478,14 @@
       ],
       "meta": { "eligibilityRerank": { "date": "2026-12-07", "previous": "claude-opus-5-5", "reason": "Terminal-Bench and sustained coding evidence preserve the existing eligible leader" }, "routed": { "model": "gpt-6.3-astra", "effortTier": "maximum", "since": "2026-12-12" } },
       "researchRankedChoices": [
-        { "asOf": "2026-12-06", "basis": "task-research", "rank": 1, "provider": "anthropic", "model": "claude-opus-5-5", "effortTier": "maximum", "strength": 5, "confidence": 0.72, "evidence": ["r2026-12-06-c-bito", "r2026-12-06-c-aistupid"], "notes": "Fresh confirmation: leads the Artificial Analysis Coding Agent Index at max effort (58 vs 50 for GPT-6.2 Sol) and Bito's multi-turn sessions (85.0%, run at medium effort), and ties GPT-6.2 Astra on a live coding board at about half the cost per correct answer." },
-        { "rank": 2, "provider": "openai", "model": "gpt-6.2-sol", "effortTier": "high", "strength": 4, "confidence": 0.58, "evidence": ["r2026-11-22.1-c-bito", "r2026-11-22.1-c-dc-gpt62", "r2026-11-22.1-c-kingy-gpt62"], "notes": "Within about a point of Astra at high effort (76.5% vs 77.5% Bito; 43.8% vs 44.2% FrontierCode 2.0) at about a quarter of the cost; 60.61% on Vals Terminal-Bench 4.0. Regressed on repository question-answering versus GPT-6.1 Sol." },
-        { "rank": 3, "provider": "anthropic", "model": "claude-sonnet-5-5", "effortTier": "high", "strength": 5, "confidence": 0.6, "evidence": ["r2026-10-09-vals-tb4", "r2026-10-09-benchlm-tb4", "r2026-10-09-vals-migration", "r2026-10-09-benchlm-coding"], "notes": "Beats Opus 5 on Terminal-Bench 4.0 (64.1 vs 53.5 Vals; 61.8 vs 53.9 BenchLM), Code Migration (69.8 vs 57.5), BenchLM coding (84.2 vs 71.4). TB4 was run at max; high is unmeasured." },
-        { "rank": 4, "provider": "anthropic", "model": "claude-opus-5", "effortTier": "high", "strength": 5, "confidence": 0.5, "evidence": ["code-02", "code-03", "code-06", "code-09"], "notes": "Rank survived adversarial check on fresh AA data. Harness caveat: evidence measures Claude Code (model+harness), not raw API." },
-        { "rank": 5, "provider": "openai", "model": "gpt-5.6-sol", "effortTier": "high", "strength": 5, "confidence": 0.5, "evidence": ["code-01", "code-05", "code-07"], "notes": "Codex CLI; tops/near-tops Terminal-Bench 2.1." },
-        { "rank": 6, "provider": "xai", "model": "grok-4.6", "effortTier": "high", "strength": 5, "confidence": 0.35, "evidence": ["code-11"], "notes": "Strong benchmark, thin community corroboration for hours-long sessions." },
-        { "rank": 7, "provider": "google", "model": "gemini-3.1-pro-preview", "effortTier": "high", "strength": 5, "confidence": 0.35, "evidence": ["code-04", "code-12"], "notes": "Best Google option; least evidence of long-session coding use." }
+        { "asOf": "2026-12-13", "basis": "task-research", "rank": 1, "provider": "openai", "model": "gpt-6.3-astra", "effortTier": "maximum", "strength": 5, "confidence": 0.87, "evidence": ["r2026-12-13.4-x-vals-effort", "r2026-12-13.4-x-astra-launch", "r2026-12-13.4-x-datacamp-build"], "notes": "Vals measured gains of 11.1 points on web builds, 9.0 on code migration and 7.0 on ProgramBench when moving Astra from high to maximum." },
+        { "asOf": "2026-12-06", "basis": "task-research", "rank": 2, "provider": "anthropic", "model": "claude-opus-5-5", "effortTier": "maximum", "strength": 5, "confidence": 0.72, "evidence": ["r2026-12-06-c-bito", "r2026-12-06-c-aistupid"], "notes": "Fresh confirmation: leads the Artificial Analysis Coding Agent Index at max effort (58 vs 50 for GPT-6.2 Sol) and Bito's multi-turn sessions (85.0%, run at medium effort), and ties GPT-6.2 Astra on a live coding board at about half the cost per correct answer." },
+        { "rank": 3, "provider": "openai", "model": "gpt-6.2-sol", "effortTier": "high", "strength": 4, "confidence": 0.58, "evidence": ["r2026-11-22.1-c-bito", "r2026-11-22.1-c-dc-gpt62", "r2026-11-22.1-c-kingy-gpt62"], "notes": "Within about a point of Astra at high effort (76.5% vs 77.5% Bito; 43.8% vs 44.2% FrontierCode 2.0) at about a quarter of the cost; 60.61% on Vals Terminal-Bench 4.0. Regressed on repository question-answering versus GPT-6.1 Sol." },
+        { "rank": 4, "provider": "anthropic", "model": "claude-sonnet-5-5", "effortTier": "high", "strength": 5, "confidence": 0.6, "evidence": ["r2026-10-09-vals-tb4", "r2026-10-09-benchlm-tb4", "r2026-10-09-vals-migration", "r2026-10-09-benchlm-coding"], "notes": "Beats Opus 5 on Terminal-Bench 4.0 (64.1 vs 53.5 Vals; 61.8 vs 53.9 BenchLM), Code Migration (69.8 vs 57.5), BenchLM coding (84.2 vs 71.4). TB4 was run at max; high is unmeasured." },
+        { "rank": 5, "provider": "anthropic", "model": "claude-opus-5", "effortTier": "high", "strength": 5, "confidence": 0.5, "evidence": ["code-02", "code-03", "code-06", "code-09"], "notes": "Rank survived adversarial check on fresh AA data. Harness caveat: evidence measures Claude Code (model+harness), not raw API." },
+        { "rank": 6, "provider": "openai", "model": "gpt-5.6-sol", "effortTier": "high", "strength": 5, "confidence": 0.5, "evidence": ["code-01", "code-05", "code-07"], "notes": "Codex CLI; tops/near-tops Terminal-Bench 2.1." },
+        { "rank": 7, "provider": "xai", "model": "grok-4.6", "effortTier": "high", "strength": 5, "confidence": 0.35, "evidence": ["code-11"], "notes": "Strong benchmark, thin community corroboration for hours-long sessions." },
+        { "rank": 8, "provider": "google", "model": "gemini-3.1-pro-preview", "effortTier": "high", "strength": 5, "confidence": 0.35, "evidence": ["code-04", "code-12"], "notes": "Best Google option; least evidence of long-session coding use." }
       ]
     },
     {
@@ -696,11 +697,13 @@
       ],
       "meta": { "eligibilityRerank": { "date": "2026-12-07", "previous": "claude-opus-5-5", "reason": "WebDev Arena and interactive coding evidence preserve the existing leader" }, "routed": { "model": "claude-fable-5-2", "effortTier": "high", "since": "2026-12-12" } },
       "researchRankedChoices": [
-        { "rank": 1, "provider": "anthropic", "model": "claude-opus-5-5", "effortTier": "maximum", "strength": 5, "confidence": 0.7, "evidence": ["r2026-11-21-c-arena-webdev", "r2026-11-21-c-bito-62"], "notes": "Fresh confirmation: 1,818 at Max on WebDev Arena (updated Nov 20), a statistical tie with Fable 5.2 at half the price, and first in Bito's build sessions." },
-        { "rank": 2, "provider": "anthropic", "model": "claude-sonnet-5-5", "effortTier": "maximum", "strength": 5, "confidence": 0.55, "evidence": ["r2026-10-09-arena-webdev", "r2026-10-09-vals-vibecode"], "notes": "WebDev Arena: sonnet-5.5-xhigh 1774 vs opus-5-max 1691 (high 1715). Max itself is unmeasured. Vibe Code Bench v1.1: 92.39% #1 vs Opus 5 88.40%." },
-        { "rank": 3, "provider": "anthropic", "model": "claude-opus-5", "effortTier": "maximum", "strength": 5, "confidence": 0.5, "evidence": ["frontend-01", "frontend-02"], "notes": "claude-opus-5-max #1 on arena.ai WebDev board — verifier re-confirmed on fresh Aug-30-2026 primary data. The one place max effort is evidence-backed." },
-        { "rank": 4, "provider": "google", "model": "gemini-3.7-flash", "effortTier": "high", "strength": 4, "confidence": 0.3, "evidence": ["frontend-05"], "notes": "Gemini absent from current WebDev top-10 despite topping Nov-2025 snapshots." },
-        { "rank": 5, "provider": "xai", "model": "grok-4.6", "effortTier": "high", "strength": 5, "confidence": 0.3, "evidence": ["frontend-08"], "notes": "1318 on DesignArena Website snapshot — above GPT-5.5, below Claude/Gemini entries there." }
+        { "asOf": "2026-12-13", "basis": "task-research", "rank": 1, "provider": "openai", "model": "gpt-6.3-astra", "effortTier": "maximum", "strength": 5, "confidence": 0.66, "evidence": ["r2026-12-13.4-x-vals-effort", "r2026-12-13.4-x-datacamp-build", "r2026-12-13.4-x-web-app-comparison"], "notes": "Astra maximum achieved an 85.2% mean functional test pass rate, with a narrow lead that remains within measurement uncertainty." },
+        { "asOf": "2026-12-13", "basis": "task-research", "rank": 2, "provider": "anthropic", "model": "claude-fable-5-2", "effortTier": "high", "strength": 5, "confidence": 0.76, "evidence": ["r2026-12-13.4-x-vals-effort", "r2026-12-13.4-x-datacamp-build", "r2026-12-13.4-x-web-app-comparison"], "notes": "Fable high achieved 83.5% in 40.6 minutes on average and matched Astra high in a separate single-file interactive build." },
+        { "rank": 3, "provider": "anthropic", "model": "claude-opus-5-5", "effortTier": "maximum", "strength": 5, "confidence": 0.7, "evidence": ["r2026-11-21-c-arena-webdev", "r2026-11-21-c-bito-62"], "notes": "Fresh confirmation: 1,818 at Max on WebDev Arena (updated Nov 20), a statistical tie with Fable 5.2 at half the price, and first in Bito's build sessions." },
+        { "rank": 4, "provider": "anthropic", "model": "claude-sonnet-5-5", "effortTier": "maximum", "strength": 5, "confidence": 0.55, "evidence": ["r2026-10-09-arena-webdev", "r2026-10-09-vals-vibecode"], "notes": "WebDev Arena: sonnet-5.5-xhigh 1774 vs opus-5-max 1691 (high 1715). Max itself is unmeasured. Vibe Code Bench v1.1: 92.39% #1 vs Opus 5 88.40%." },
+        { "rank": 5, "provider": "anthropic", "model": "claude-opus-5", "effortTier": "maximum", "strength": 5, "confidence": 0.5, "evidence": ["frontend-01", "frontend-02"], "notes": "claude-opus-5-max #1 on arena.ai WebDev board — verifier re-confirmed on fresh Aug-30-2026 primary data. The one place max effort is evidence-backed." },
+        { "rank": 6, "provider": "google", "model": "gemini-3.7-flash", "effortTier": "high", "strength": 4, "confidence": 0.3, "evidence": ["frontend-05"], "notes": "Gemini absent from current WebDev top-10 despite topping Nov-2025 snapshots." },
+        { "rank": 7, "provider": "xai", "model": "grok-4.6", "effortTier": "high", "strength": 5, "confidence": 0.3, "evidence": ["frontend-08"], "notes": "1318 on DesignArena Website snapshot — above GPT-5.5, below Claude/Gemini entries there." }
       ]
     },
     {
@@ -716,10 +719,11 @@
         { "rank": 4, "provider": "google", "model": "gemini-3.7-flash", "effortTier": "medium", "strength": 4, "confidence": 0.2, "evidence": ["frontend-04"], "notes": "3.7/3.6 Flash tied just behind Opus 5 on same snapshot." }
       ],
       "researchRankedChoices": [
-        { "rank": 1, "provider": "anthropic", "model": "claude-opus-5-5", "effortTier": "maximum", "strength": 5, "confidence": 0.78, "evidence": ["r2026-11-21-c-arena-webdev", "r2026-11-21-c-mindstudio-astra-fable", "r2026-11-21-c-kingy-62"], "notes": "Fresh confirmation: second on the human-voted WebDev Arena within 5 points of Fable 5.2, ahead of every OpenAI model; reviewers call GPT-6.2 default designs competent but repetitive." },
-        { "rank": 2, "provider": "anthropic", "model": "claude-sonnet-5-5", "effortTier": "high", "strength": 5, "confidence": 0.58, "evidence": ["r2026-10-16-visualforge-1014", "r2026-10-16-matchbook-frontend-1013"], "notes": "Sonnet 5.5 is the top installed choice across the human-preference UI synthesis and VisualForge; the latter is exploratory and approximately tied with Astra." },
-        { "rank": 3, "provider": "anthropic", "model": "claude-opus-5", "effortTier": "high", "strength": 5, "confidence": 0.3, "evidence": ["frontend-06", "frontend-07"], "notes": "Best surviving signal: top scoped-provider on DesignArena Website human-vote board (n=1 aggregator)." },
-        { "rank": 4, "provider": "google", "model": "gemini-3.7-flash", "effortTier": "medium", "strength": 4, "confidence": 0.2, "evidence": ["frontend-04"], "notes": "3.7/3.6 Flash tied just behind Opus 5 on same snapshot." }
+        { "asOf": "2026-12-13", "basis": "task-research", "rank": 1, "provider": "anthropic", "model": "claude-fable-5-2", "effortTier": "high", "strength": 5, "confidence": 0.57, "evidence": ["r2026-12-13.4-c-design-arena", "r2026-12-13.4-c-arena-webdev"], "notes": "Confirms the pick. Design Arena blind votes put Fable 5.2 first (54 vs Opus 5.5 at 50, GPT-6.2 Astra 47); GPT-6.3 Astra is not listed there yet. WebDev Arena has Fable 14 points behind the leader. Design Arena shows no effort label." },
+        { "asOf": "2026-12-13", "basis": "task-research", "rank": 2, "provider": "anthropic", "model": "claude-opus-5-5", "effortTier": "maximum", "strength": 4, "confidence": 0.56, "evidence": ["r2026-12-13.4-c-design-arena", "r2026-12-13.4-c-arena-webdev"], "notes": "Opus 5.5 is second on Design Arena (50) and second on WebDev Arena at Max (1,817)." },
+        { "rank": 3, "provider": "anthropic", "model": "claude-sonnet-5-5", "effortTier": "high", "strength": 5, "confidence": 0.58, "evidence": ["r2026-10-16-visualforge-1014", "r2026-10-16-matchbook-frontend-1013"], "notes": "Sonnet 5.5 is the top installed choice across the human-preference UI synthesis and VisualForge; the latter is exploratory and approximately tied with Astra." },
+        { "rank": 4, "provider": "anthropic", "model": "claude-opus-5", "effortTier": "high", "strength": 5, "confidence": 0.3, "evidence": ["frontend-06", "frontend-07"], "notes": "Best surviving signal: top scoped-provider on DesignArena Website human-vote board (n=1 aggregator)." },
+        { "rank": 5, "provider": "google", "model": "gemini-3.7-flash", "effortTier": "medium", "strength": 4, "confidence": 0.2, "evidence": ["frontend-04"], "notes": "3.7/3.6 Flash tied just behind Opus 5 on same snapshot." }
       ]
     },
     {
@@ -1084,9 +1088,11 @@
         { "rank": 33, "provider": "xai", "model": "grok-4.6", "effortTier": "high", "strength": 5, "confidence": 0.15, "evidence": ["data-07"], "notes": "Placement by absence from data benchmarks." }
       ],
       "researchRankedChoices": [
-        { "rank": 1, "provider": "google", "model": "gemini-3.7-flash", "effortTier": "high", "strength": 4, "confidence": 0.25, "evidence": ["data-01"], "notes": "Leads the only current-gen data-analysis leaderboard found (single source)." },
-        { "rank": 2, "provider": "anthropic", "model": "claude-opus-5", "effortTier": "maximum", "strength": 5, "confidence": 0.25, "evidence": ["data-02", "data-03"], "notes": "Best-corroborated (AA + vendor Excel claims + historical SQL-validity lead)." },
-        { "rank": 3, "provider": "xai", "model": "grok-4.6", "effortTier": "high", "strength": 5, "confidence": 0.15, "evidence": ["data-07"], "notes": "Placement by absence from data benchmarks." }
+        { "asOf": "2026-12-13", "basis": "task-research", "rank": 1, "provider": "openai", "model": "gpt-6.3-astra", "effortTier": "high", "strength": 5, "confidence": 0.56, "evidence": ["r2026-12-13.4-c-vals-astra", "r2026-12-13.4-c-kingy-astra"], "notes": "Astra wins Vals Excel financial modeling (78.2% vs Fable 77.4%) and solved 5 of 6 hard SQL tasks in Kingy's test. Both were measured at Max; High is chosen on Vals's advice to default to High. Fable leads Vals Finance Agent by 3.5 points." },
+        { "asOf": "2026-12-13", "basis": "task-research", "rank": 2, "provider": "anthropic", "model": "claude-fable-5-2", "effortTier": "high", "strength": 5, "confidence": 0.55, "evidence": ["r2026-12-13.4-c-vals-astra", "r2026-12-13.4-c-kingy-astra"], "notes": "Fable 5.2 at High is 0.8 points behind on Excel modeling and ahead on Finance Agent. Kingy's 1 of 6 on hard SQL came from a 6,144-token output cap that stopped it before answering." },
+        { "rank": 3, "provider": "google", "model": "gemini-3.7-flash", "effortTier": "high", "strength": 4, "confidence": 0.25, "evidence": ["data-01"], "notes": "Leads the only current-gen data-analysis leaderboard found (single source)." },
+        { "rank": 4, "provider": "anthropic", "model": "claude-opus-5", "effortTier": "maximum", "strength": 5, "confidence": 0.25, "evidence": ["data-02", "data-03"], "notes": "Best-corroborated (AA + vendor Excel claims + historical SQL-validity lead)." },
+        { "rank": 5, "provider": "xai", "model": "grok-4.6", "effortTier": "high", "strength": 5, "confidence": 0.15, "evidence": ["data-07"], "notes": "Placement by absence from data benchmarks." }
       ]
     },
     {
@@ -1186,9 +1192,10 @@
       ],
       "researchRankedChoices": [
         { "rank": 1, "provider": "google", "model": "gemini-3.5-flash-lite", "effortTier": "minimal", "strength": 2, "confidence": 0.4, "evidence": ["bulk-01", "bulk-05"], "notes": "Cheapest current line; 2.5 Flash-Lite measured 0.29s TTFT but sunsets Oct 2026." },
-        { "rank": 2, "provider": "openai", "model": "gpt-5.6-luna", "effortTier": "low", "strength": 3, "confidence": 0.35, "evidence": ["bulk-02", "bulk-06"], "notes": "reasoning_effort=low (the Codex CLI floor, codex debug models 2026-10-06); nano lineage designed for classification/extraction (gpt-5-nano deprecated — verifier)." },
-        { "rank": 3, "provider": "anthropic", "model": "claude-haiku-4-5", "effortTier": "low", "strength": 2, "confidence": 0.35, "evidence": ["bulk-04", "bulk-09"], "notes": "0.46s latency / 137 tok/s measured (OpenRouter); 3-20x the price of nano/flash-lite tiers." },
-        { "rank": 4, "provider": "xai", "model": "grok-4.6", "effortTier": "low", "strength": 5, "confidence": 0.2, "evidence": ["bulk-03"], "notes": "Grok 4.1 Fast / Code Fast 1 retired per xAI docs (verifier) — no current xAI bulk tier." }
+        { "asOf": "2026-12-13", "basis": "task-research", "rank": 2, "provider": "openai", "model": "gpt-6.3-astra", "effortTier": "low", "strength": 4, "confidence": 0.55, "evidence": ["r2026-12-13.4-c-vals-astra", "r2026-12-13.4-c-kingy-astra"], "notes": "Vals says Astra at Low suits only short tasks with clear answers ($1.68 and 6 minutes per test); Kingy found it accurate on short tasks but about three times Sol's cost." },
+        { "rank": 3, "provider": "openai", "model": "gpt-5.6-luna", "effortTier": "low", "strength": 3, "confidence": 0.35, "evidence": ["bulk-02", "bulk-06"], "notes": "reasoning_effort=low (the Codex CLI floor, codex debug models 2026-10-06); nano lineage designed for classification/extraction (gpt-5-nano deprecated — verifier)." },
+        { "rank": 4, "provider": "anthropic", "model": "claude-haiku-4-5", "effortTier": "low", "strength": 2, "confidence": 0.35, "evidence": ["bulk-04", "bulk-09"], "notes": "0.46s latency / 137 tok/s measured (OpenRouter); 3-20x the price of nano/flash-lite tiers." },
+        { "rank": 5, "provider": "xai", "model": "grok-4.6", "effortTier": "low", "strength": 5, "confidence": 0.2, "evidence": ["bulk-03"], "notes": "Grok 4.1 Fast / Code Fast 1 retired per xAI docs (verifier) — no current xAI bulk tier." }
       ]
     },
     {
@@ -2665,11 +2672,13 @@
         { "provider": "anthropic", "model": "claude-fable-5-2", "effortTier": "xhigh", "basis": "expected-cost", "asOf": "2026-12-13", "confidence": 0.269, "notes": "E $222.78 = ($14.83 run + 25 min + 2 min review at $100/h) / 0.269 lower bound (picked 54 times in 100 over Opus 5.5; L's blind design picks 3-2 against gpt-6.3-astra; 0 outcomes). eligible, costs more per result", "rank": 2 },
         { "provider": "anthropic", "model": "claude-fable-5-2", "effortTier": "maximum", "basis": "expected-cost", "asOf": "2026-12-13", "confidence": 0.269, "notes": "E $372.5 = ($26.54 run + 42.1 min + 2 min review at $100/h) / 0.269 lower bound (picked 54 times in 100 over Opus 5.5; L's blind design picks 3-2 against gpt-6.3-astra; 0 outcomes). eligible, costs more per result", "rank": 3 }
       ],
-      "meta": { "routed": { "model": "claude-fable-5-2", "effortTier": "high", "since": "2026-12-13" } },
-      "researchRankedChoices": [],
       "asOf": "2026-12-13",
       "status": "current",
-      "confidence": 0.269
+      "confidence": 0.269,
+      "researchRankedChoices": [
+        { "asOf": "2026-12-13", "basis": "task-research", "rank": 1, "provider": "anthropic", "model": "claude-fable-5-2", "effortTier": "high", "strength": 5, "confidence": 0.55, "evidence": ["r2026-12-13.4-c-design-arena", "r2026-12-13.4-c-arena-webdev"], "notes": "Confirms the pick on the same two human-vote boards as frontend-aesthetic. Design Arena's overall board includes websites but shows no website-only ranking, and GPT-6.3 Astra is not yet on it." }
+      ],
+      "meta": { "routed": { "model": "claude-fable-5-2", "effortTier": "high", "since": "2026-12-13" } }
     },
     {
       "taskType": "app-design",
@@ -2855,8 +2864,9 @@
     "claude-sonnet-5-5": { "effort": "high", "asOf": "2026-10-16", "confidence": 0.62, "sources": ["r2026-10-16-anthropic-effort-current-1016", "r2026-10-16-stormeval-prs-1009"] },
     "gpt-6.2-sol": { "effort": "high", "asOf": "2026-11-22", "confidence": 0.67, "sources": ["r2026-11-22.1-c-bito", "r2026-11-22.1-c-dc-gpt62", "r2026-11-22.1-c-kingy-gpt62"] },
     "gpt-6.2-astra": { "effort": "high", "asOf": "2026-11-22", "confidence": 0.65, "sources": ["r2026-11-22.1-c-bito", "r2026-11-22.1-c-kingy-gpt62"] },
-    "claude-fable-5-2": { "effort": "high", "asOf": "2026-11-22", "confidence": 0.63, "sources": ["r2026-11-22.1-c-anth-models", "r2026-11-22.1-c-kingy-gpt62"] },
-    "claude-opus-5-5": { "effort": "medium", "asOf": "2026-12-06", "confidence": 0.58, "sources": ["r2026-12-06-c-anth-models", "r2026-12-06-c-bito"] }
+    "claude-fable-5-2": { "effort": "high", "asOf": "2026-12-13", "confidence": 0.62, "sources": ["r2026-12-13.4-c-anth-models", "r2026-12-13.4-c-vals-astra"] },
+    "claude-opus-5-5": { "effort": "medium", "asOf": "2026-12-06", "confidence": 0.58, "sources": ["r2026-12-06-c-anth-models", "r2026-12-06-c-bito"] },
+    "gpt-6.3-astra": { "effort": "high", "asOf": "2026-12-13", "confidence": 0.55, "sources": ["r2026-12-13.4-c-vals-astra", "r2026-12-13.4-c-kingy-astra"] }
   },
   "routeAdvice": {
     "adapter": "nvidia-nemo-switchyard",
